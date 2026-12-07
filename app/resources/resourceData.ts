@@ -470,6 +470,90 @@ Glossary entries aren't inventory. Gas Junction Cannabis doesn't use articles to
 
 Curious about this one or any other name on the board? Gas Junction Cannabis is at 2813 Dundas St W in Toronto, near Keele St & Dundas St W. Ask to see a label and we'll read it with you, no sales script. Directions are on our [visit page](/visit). Adults 19+ only. Bring government-issued photo ID.`;
 
+export const REEFER_TITLE = "Reefer Meaning: Three Words in One, and Only One Is About Weed";
+
+export const REEFER_DESCRIPTION =
+  "Same spelling, three completely different things: a refrigerated trailer, a heavy jacket, and an old slang word for weed.";
+
+export const REEFER_MARKDOWN = `# Reefer Meaning: Three Words in One, and Only One Is About Weed
+
+Last checked: 2026-12-02
+
+Say "reefer" to a trucker and they think of a refrigerated trailer. Say it to a sailor and they might think of a heavy double-breasted jacket. Say it to almost anyone else and they think of an old slang word for weed. Same spelling, three completely different things. So what's the actual **reefer meaning** when people are talking about weed, and why did that word stick? Gas Junction Cannabis has the straight answer, no sales script: the definition, the two origin theories, and how the word sounds today. Adults 19+ only.
+
+## What does reefer mean?
+
+Reefer is an old slang word for cannabis, or for a joint. Merriam-Webster lists the cannabis sense as "marijuana," and adds that it can also mean a joint. Etymonline gives the joint meaning first.
+
+So when someone uses the word, context tells you which:
+
+- "Some reefer" usually means cannabis in general.
+- "A reefer" usually means one joint.
+
+Either way, the reefer meaning is slang. You won't see it on a label.
+
+## The three reefers, side by side
+
+Here's where it gets fun. The dictionary treats "reefer" as three separate words that happen to share a spelling.
+
+| Reefer | What it is | Where it comes from | First known use (Merriam-Webster) |
+|---|---|---|---|
+| The jacket | A close-fitting, usually double-breasted coat of thick cloth | Tied to "reef," the sailing verb for rolling up part of a sail | 1800 (as "one that reefs") |
+| The fridge | A refrigerator, or a refrigerated truck, trailer, rail car or ship | Short for "refrigerator" | 1911 |
+| The weed word | Cannabis, or a joint | Probably from Mexican Spanish (see below) | 1933 |
+
+So if you hear "the reefer's running" at a loading dock, nobody's talking about cannabis. They mean the cooling unit on a trailer.
+
+## Why is weed called reefer?
+
+Weed is called reefer probably because of a Mexican Spanish slang word, though one dictionary also floats a sailing theory. Here are the two ideas, side by side:
+
+**Theory 1: a Spanish slang word.**
+Merriam-Webster says the cannabis "reefer" is "probably" a modification of Mexican Spanish "grifa." Etymonline gives "grifo" and says "perhaps." Either way, the idea is a borrowed word reshaped by English speakers.
+
+**Theory 2: a rolled-up sail.**
+Etymonline also offers a second possibility: that the word comes from "reef," the sailing verb for rolling up part of a sail, because a rolled joint resembles a rolled sail. It marks this as "perhaps" too.
+
+Neither dictionary calls it settled. We like the sail image, but we'll stick to what the sources say: likely Spanish, possibly sailing, not proven.
+
+On dates, the sources differ a little. Etymonline puts the joint meaning in the 1920s. Merriam-Webster's first known use of the cannabis sense is 1933.
+
+## Is reefer slang still used, or is it just old-school?
+
+Reefer slang is still understood, but it reads as old-school. Our read is that it often comes with a wink when someone says it now (the dictionaries don't say either way). It sounds like a word from another era, because it is.
+
+A few places you'll still run into it:
+
+- **Older writing.** Dictionaries date the weed sense to the 1920s and 1930s.
+- **Film titles.** It's even in the title of a 1930s film.
+- **Jokes and period pieces.**
+
+One place you won't see it: on a label. Labels say cannabis.
+
+## How reefer sits next to newer slang
+
+Slang ages. Reefer is the grandparent of the group. Newer words like "gas" describe aroma rather than the plant itself, and they come with their own confusion. Our explainer on [what gas means](/resources/what-does-gas-mean-weed) covers that one.
+
+A quick timeline of tone, no rankings:
+
+- **Reefer:** old-school, often ironic now.
+- **Weed:** everyday and current.
+- **Cannabis:** the precise, label-ready word.
+
+## Reefer meaning, slang edition: quick answers
+
+- **What does reefer mean?** Cannabis, or a joint, in old slang.
+- **Why is weed called reefer?** Probably from Mexican Spanish "grifa/grifo." Possibly from rolled sails.
+- **Is a reefer truck about weed?** No. That's a refrigerated trailer.
+- **Do people still say it?** Yes. It reads as old-school.
+
+## Ask the Keele & Dundas walk-in
+
+That's the reefer meaning, all three versions, with the guesswork labelled as guesswork. Got another old word you want decoded? Ask us at Gas Junction Cannabis, 2813 Dundas St W in Toronto, near Keele St and Dundas St W. Confirm anything on the floor. Adults 19+ only.
+
+Bring government-issued photo ID.
+`;
+
 export const RESOURCE_PAGES: ResourcePage[] = [
   {
     slug: "",
@@ -919,6 +1003,18 @@ export const RESOURCE_PAGES: ResourcePage[] = [
     sections: [],
     markdown: DEATH_VALLEY_MARKDOWN,
     dateModified: "2026-11-19",
+  },
+  {
+    slug: "what-does-reefer-mean",
+    title: REEFER_TITLE,
+    seoTitle: REEFER_TITLE,
+    description: REEFER_DESCRIPTION,
+    eyebrow: "",
+    intro: REEFER_DESCRIPTION,
+    cards: [],
+    sections: [],
+    markdown: REEFER_MARKDOWN,
+    dateModified: "2026-12-07",
   },
 ];
 
