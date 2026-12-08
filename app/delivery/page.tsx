@@ -3,6 +3,7 @@ import DeliveryContent from "./DeliveryContent";
 import DeliverySeoBridge from "./DeliverySeoBridge";
 import menu from "./delivery-menu.json";
 import NearMeFaq from "../components/NearMeFaq";
+import { getDeliveryCatalog } from "../lib/deliveryCatalogLoad";
 import nearMeFaq from "../lib/nearMeFaq.json";
 
 export const metadata: Metadata = {
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.gasjunctioncannabis.com/delivery" },
 };
 
-export default function DeliveryPage() {
+export default async function DeliveryPage() {
+  const deliveryMenu = await getDeliveryCatalog();
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -48,7 +50,7 @@ export default function DeliveryPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
-      <DeliveryContent />
+      <DeliveryContent initialProducts={deliveryMenu.products} />
       <DeliverySeoBridge />
       <NearMeFaq id="delivery-near-me" q={nearMeFaq.delivery!.q} a={nearMeFaq.delivery!.a} />
     </>

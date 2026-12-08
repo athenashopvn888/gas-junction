@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import menu from "./delivery-menu.json";
 import ProductDetailsDrawer from "./ProductDetailsDrawer";
+import { resolveDeliveryCatalog, type DeliveryCatalogProduct } from "../lib/deliveryCatalog";
 import { deliveryTierRanges, tierRangeText } from "../lib/tierPriceRanges";
 
 type Option = { key: string; label: string; price: number };
@@ -13,6 +14,7 @@ type Tier = "SHREDS" | "Budget" | "BC Premium" | "CRAFTS" | "Exotics";
 type Product = { publicProductId: string; name: string; tier: Tier; category: string; strain: string; thc: string; effects: string[]; description: string | null; images: string[]; priceOptions: Option[]; offers?: Offer[] };
 type TierFilter = "ALL" | Tier;
 const bundledProducts = menu.products as Product[];
+let lastGoodMenu: Product[] | null = null;
 const tierFilters: TierFilter[] = ["ALL", "Exotics", "CRAFTS", "BC Premium", "Budget", "SHREDS"];
 const tierDisplayOrder: Tier[] = ["Exotics", "CRAFTS", "BC Premium", "Budget", "SHREDS"];
 function formatCurrency(value: number) {
@@ -44,6 +46,16 @@ function tier(product: Product): Tier { return product.tier; }
 function normalEntryPrice(product: Product) {
   const prices = product.priceOptions.map((option) => option.price);
   return prices.length ? Math.min(...prices) : Number.POSITIVE_INFINITY;
+}
+
+function isAbortError(error: unknown) {
+  return error instanceof Error && error.name === "AbortError";
+}
+
+function startingMenu(initialProducts: DeliveryCatalogProduct[] | undefined): Product[] {
+  if (lastGoodMenu && lastGoodMenu.length > 0) return lastGoodMenu;
+  if (initialProducts && initialProducts.length > 0) return initialProducts as Product[];
+  return bundledProducts;
 }
 
 function compareProducts(a: Product, b: Product) {
@@ -90,8 +102,8 @@ function ProductPricing({ product }: { product: Product }) {
   );
 }
 
-export default function Catalog() {
-  const [products, setProducts] = useState<Product[]>(bundledProducts);
+export default function Catalog({ initialProducts }: { initialProducts?: DeliveryCatalogProduct[] }) {
+  const [products, setProducts] = useState<Product[]>(() => startingMenu(initialProducts));
   const [activeTier, setActiveTier] = useState<TierFilter>("ALL");
   const [search, setSearch] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -99,14 +111,28 @@ export default function Catalog() {
   useEffect(() => {
     const controller = new AbortController();
     fetch(`https://milestone-1-demo.vercel.app/api/catalog?store=${store.id}`, { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((payload) => {
-        if (Array.isArray(payload.products) && payload.products.length >= 50
-          && payload.products.every((product: Product) => product.publicProductId && product.tier && Array.isArray(product.images))) {
-          setProducts(payload.products);
+      .then(async (response) => {
+        let data: Record<string, unknown> | null = null;
+        try {
+          const parsed: unknown = await response.json();
+          data = parsed && typeof parsed === "object" ? parsed as Record<string, unknown> : null;
+        } catch {
+          data = null;
         }
+        const decided = resolveDeliveryCatalog<Product>({
+          status: response.status,
+          data,
+          storeId: store.id,
+          saved: lastGoodMenu,
+          snapshot: bundledProducts,
+        });
+        if (decided.source === "live") lastGoodMenu = decided.products;
+        if (decided.source !== "snapshot") setProducts(decided.products);
       })
-      .catch(() => {});
+      .catch((error: unknown) => {
+        if (isAbortError(error) || controller.signal.aborted) return;
+        if (lastGoodMenu && lastGoodMenu.length > 0) setProducts(lastGoodMenu);
+      });
     return () => controller.abort();
   }, []);
 
