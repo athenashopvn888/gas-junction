@@ -8,6 +8,7 @@ export type InlineNode =
 export type ArticleBlock =
   | { kind: "h1"; text: string }
   | { kind: "h2"; text: string }
+  | { kind: "h3"; text: string }
   | { kind: "p"; inlines: InlineNode[] }
   | { kind: "ul"; items: InlineNode[][] }
   | { kind: "ol"; items: InlineNode[][] }
@@ -81,6 +82,7 @@ export function parseArticleMarkdown(markdown: string): ArticleBlock[] {
     .trim()
     .split(/\n\n+/)
     .map((block) => {
+      if (block.startsWith("### ")) return { kind: "h3", text: block.slice(4).trim() };
       if (block.startsWith("## ")) return { kind: "h2", text: block.slice(3).trim() };
       if (block.startsWith("# ")) return { kind: "h1", text: block.slice(2).trim() };
       if (isTable(block)) return parseTable(block);

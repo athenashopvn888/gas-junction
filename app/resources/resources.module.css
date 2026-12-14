@@ -15,6 +15,7 @@
 .body { max-width: 880px; margin: 0 auto; padding: 24px 24px 72px; display: grid; gap: 28px; }
 .section { border-top: 1px solid var(--border-subtle); padding-top: 28px; }
 .section h2 { margin: 0 0 12px; color: var(--text-primary); font-size: clamp(24px, 4vw, 34px); line-height: 1.18; letter-spacing: 0; }
+.section h3 { margin: 22px 0 10px; color: var(--text-primary); font-size: clamp(20px, 3vw, 26px); line-height: 1.25; letter-spacing: 0; }
 .section p { margin: 0; color: var(--text-secondary); font-size: 17px; line-height: 1.8; }
 .section p + p { margin-top: 12px; }
 .sectionLink { display: inline-flex; margin-top: 16px; color: var(--green-dark); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
