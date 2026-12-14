@@ -554,6 +554,118 @@ That's the reefer meaning, all three versions, with the guesswork labelled as gu
 Bring government-issued photo ID.
 `;
 
+export const TREES_TITLE = "Trees Meaning Weed: Why the Slang Went Botanical";
+
+export const TREES_DESCRIPTION =
+  "\"trees\" is slang for cannabis flower, and a slang source traces it to how the plant looks like a small branching tree.";
+
+export const TREES_MARKDOWN = `# Trees Meaning Weed: Why the Slang Went Botanical
+
+Last checked: 2026-12-09
+
+Somebody says they've got "trees" and nobody's planting a maple. Here's the trees meaning weed people use: "trees" is slang for cannabis flower, and a slang source traces it to how the plant looks like a small branching tree. That's the whole nickname. It's visual, it's a bit old-internet to our ear, and it still shows up. Gas Junction Cannabis breaks down where it lands next to the other words at the Keele and Dundas crossroads. For adults 19+.
+
+## What does "trees" mean?
+
+"Trees" means cannabis flower, or cannabis in general. A dictionary entry lists "tree" as slang for marijuana and notes it's often used in the plural: "trees."
+
+So when someone asks what does trees mean in a weed context, the short answer is: flower. Not a product category, not a grade, not a type. Just a nickname.
+
+## Why do people call weed trees, and is it the same as flower?
+
+People call weed trees because the cannabis plant looks like a small branching tree, and yes, in everyday use "trees" means the same thing as flower. One slang glossary spells out the resemblance as the reason for the name.
+
+That's the key: it's a picture word. Some slang comes from history, some from sound, some from culture. "Trees" comes from looking at the plant.
+
+### Trees, flower or bud?
+
+Three words, one basic thing:
+
+| Word | Tone | What it points at |
+|---|---|---|
+| Flower | Standard, the word on a menu | Dried cannabis flower |
+| Bud | Everyday | The same, often a single piece |
+| Trees | Casual slang | The same, said with a wink |
+
+On a shelf or a menu, you'll see "flower." In conversation, any of the three can show up. None of them tells you anything about quality.
+
+## Tree or trees: does the plural matter?
+
+Not much. The dictionary entry for the slang sense notes it's often used in the plural, so "trees" is the form you'll hear most. "Tree" on its own works too, it just sounds a little less common. Either way, it's the same nickname.
+
+### Does it mean the weed was grown outdoors, or that it's from a big plant?
+
+No. "Trees" isn't a clue about where or how the plant grew, and it isn't about size. The slang source points to the look of the plant, that small branching-tree shape, and that's the whole story. Flower grown indoors or outdoors gets called "trees" all the same.
+
+## Where does "trees" come from?
+
+On timing, the same slang glossary puts "trees" among the newer US slang names, coming into use early in the 21st century. That makes it younger than a lot of weed slang.
+
+If you want a word with a much longer paper trail, our page on [what "reefer" means](/resources/what-does-reefer-mean) goes the other direction: older, with real history behind it.
+
+## Is "trees" still used?
+
+Yes, though to our ear it reads a little old-internet now. You'll still see "trees" in captions and conversation, mostly as a playful swap for "weed" or "flower." It doesn't carry a strong vibe either way. It's just a nickname that stuck.
+
+## Trees slang next to "gas"
+
+Here's where people mix up their slang. "Trees" is a word for the flower itself. "Gas" is a word about how flower smells, a fuel-like aroma. Different jobs. One names the thing, the other describes it. Our breakdown of [what "gas" means in weed](/resources/what-does-gas-mean-weed) covers that one.
+
+A quick way to keep the trees slang straight:
+
+- **"Trees"** = the flower. A noun.
+- **"Gas"** = a smell. A description.
+- **"Flower"** = the standard word for the thing itself.
+
+## How "trees" shows up in a sentence
+
+The word works as a plain noun. A few examples of the trees slang in action:
+
+- "Got any trees?" means "Got any flower?"
+- "Grinding up some trees" means breaking up flower.
+- "Trees" on its own, in a caption, usually just means weed.
+
+Notice what it never does: it never names a type, a grow method or a grade. It's the same swap every time. Where "flower" would fit, "trees" fits.
+
+### Is "trees" a strain or a product type?
+
+No. "Trees" isn't a strain name and it isn't a category you'd shop by. It's slang for the flower itself. On a menu, you'll see "flower," and every product's details sit on its own label. If someone hands you a list and says "these are my trees," they're just using a nickname for the whole lot.
+
+### Words that name the thing vs words that describe it
+
+A lot of slang confusion clears up once you sort words into two piles:
+
+| Pile | Examples | What they do |
+|---|---|---|
+| Names | Trees, reefer, flower, bud | Name the stuff itself |
+| Descriptions | Gas | Describe how it smells |
+
+"Trees" sits firmly in the first pile. That's why it can swap in for "weed" in almost any sentence. A description word like "gas" can't do that; it needs something to describe.
+
+## What "trees" doesn't tell you
+
+"Trees" is a nickname, nothing more. It doesn't tell you:
+
+- What kind of flower it is.
+- How it was grown.
+- Anything about quality or strength.
+
+For real information, read the package label. That's where the details actually live, not in the slang.
+
+## Trees meaning weed: quick answers
+
+- **What does trees mean?** Cannabis flower, or cannabis in general.
+- **Why do people call weed trees?** The plant looks like a small branching tree.
+- **Is trees slang still around?** Yes, mostly as a casual, playful word.
+- **Trees vs flower?** Same thing; "flower" is the standard word.
+
+## Junction talk at Keele and Dundas
+
+That's the trees meaning weed in a nutshell: a picture word for flower, young by slang standards, still in rotation. Use it, decode it, or stick with "flower" at the counter. Either way, the Keele and Dundas walk-in speaks all three. Gas Junction Cannabis is at 2813 Dundas St W, Toronto, near Keele St and Dundas St W. Adults 19+ only.
+
+Bring government-issued photo ID.
+`;
+
 export const RESOURCE_PAGES: ResourcePage[] = [
   {
     slug: "",
@@ -1015,6 +1127,18 @@ export const RESOURCE_PAGES: ResourcePage[] = [
     sections: [],
     markdown: REEFER_MARKDOWN,
     dateModified: "2026-12-07",
+  },
+  {
+    slug: "what-does-trees-mean-weed",
+    title: TREES_TITLE,
+    seoTitle: TREES_TITLE,
+    description: TREES_DESCRIPTION,
+    eyebrow: "",
+    intro: TREES_DESCRIPTION,
+    cards: [],
+    sections: [],
+    markdown: TREES_MARKDOWN,
+    dateModified: "2026-12-14",
   },
 ];
 

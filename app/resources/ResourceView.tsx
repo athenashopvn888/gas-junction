@@ -96,6 +96,7 @@ function ArticleFlow({ blocks }: { blocks: ArticleBlock[] }) {
     <>
       {blocks.map((block, index) => {
         if (block.kind === "h1" || block.kind === "h2") return null;
+        if (block.kind === "h3") return <h3 key={`h3-${index}`}>{block.text}</h3>;
         if (block.kind === "ul" || block.kind === "ol") {
           const items = block.items.map((item, itemIndex) => (
             <li key={itemIndex}>
