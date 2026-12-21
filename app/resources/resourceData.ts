@@ -666,6 +666,105 @@ That's the trees meaning weed in a nutshell: a picture word for flower, young by
 Bring government-issued photo ID.
 `;
 
+export const REGGIE_TITLE = "Reggie Weed Meaning: The Slang Word Nobody Wants Attached to Their Bud";
+
+export const REGGIE_DESCRIPTION =
+  '"Reggie," short for "regular," is slang for ordinary, lower-grade flower.';
+
+export const REGGIE_MARKDOWN = `# Reggie Weed Meaning: The Slang Word Nobody Wants Attached to Their Bud
+
+Last checked: 2026-12-16
+
+Somebody opens a bag, takes one look, and says it flat: "That's reggie." No one in the room needs a translation. The tone says it all. So here's the reggie weed meaning for anyone who missed the memo: "reggie," short for "regular," is slang for ordinary, lower-grade flower. It sits at the opposite end of the slang scale from words like "dank." It's casual, it's often teasing, and it's an opinion, not a measurement. Gas Junction Cannabis breaks the word down below, no sales script. Adults 19+ only.
+
+## What does "reggie" mean?
+
+"Reggie" means ordinary, everyday flower that nobody's bragging about. When someone calls bud reggie, they're saying it looks, smells or feels unremarkable to them.
+
+Wiktionary's entry puts it simply: slang for regular marijuana, as opposed to good-quality marijuana. You'll also see it spelled "reggy." Same word, same meaning.
+
+Quick reference:
+
+| Word | What people mean by it |
+|---|---|
+| Reggie | Ordinary, unremarkable flower |
+| Reggy | Alternate spelling of reggie |
+| Mids | Middle of the road, between ordinary and top shelf |
+| Top shelf | The words people use when they're impressed |
+
+## What is reggie weed, and where did the word come from?
+
+Reggie weed is flower someone considers plain or lower-grade, and the word comes from "regular," clipped down and given a friendly "-ie" ending.
+
+That's the documented part. Wiktionary lists it as a clipping of "regular" plus "-ie," the same way English turns "barbecue" into "barbie" or "breakfast" into "brekkie." Beyond that, there's no fuller origin story we could confirm in a dictionary, so we'll leave the legends to someone else.
+
+What we can say is how the word works:
+
+- **It's casual.** You won't see it on a label.
+- **It's often teasing.** Friends use it to rib each other about a pick.
+- **It's relative.** One person's reggie is another person's "it's fine."
+- **It's about first impressions.** Look, smell, feel. That's what people are reacting to.
+
+## Where reggie sits on the slang scale
+
+Slang for flower quality works like a ladder, and reggie sits on the bottom rung. Here's the ladder, rung by rung:
+
+- **Reggie.** Ordinary, unremarkable, nothing to talk about.
+- **Mids.** Middle of the pack. Not bad, not memorable.
+- **Top shelf.** What people call flower they're impressed by.
+
+And at the top end, you'll hear words like "dank," "gas" and "loud." Wiktionary actually lists those as the opposites of reggie. We've already unpacked one of them: our explainer on [what "gas" means](/resources/what-does-gas-mean-weed) covers where that word came from.
+
+One thing to keep straight. Every rung on this ladder is an opinion. These are words about how flower comes across, not a lab result or a grading system.
+
+## Reggie vs dank, what's the difference, and how do you tell?
+
+The difference between reggie vs dank is the speaker's opinion: "reggie" means they find the flower ordinary, "dank" means they find it impressive, and you tell them apart by looking, smelling and feeling the flower yourself instead of trusting the slang.
+
+| | Reggie | Dank |
+|---|---|---|
+| What the speaker means | Unremarkable | Impressive |
+| Tone | Dismissive, teasing | Excited, approving |
+| What it's based on | Look, smell, feel | Look, smell, feel |
+| Is it a measurement? | No | No |
+
+So how do you tell for yourself? Skip the slang and use your senses:
+
+1. **Look.** Is the bud intact, with a visible frosty coat of trichomes, or crumbly and dull?
+2. **Smell.** Is there a clear aroma when you open it, or barely anything?
+3. **Feel.** Does it break apart with a little give, or crumble to dust?
+4. **Read the label.** Labels carry the facts slang never will.
+
+Our [weed flower guide](/resources/weed-flower-guide) walks through looking at flower without the jargon.
+
+## What does reggie mean in a sentence?
+
+Here's what "reggie" sounds like in the wild, so you can spot it:
+
+- "Nah, that's reggie." (Translation: not impressed.)
+- "It's a bit reggie, but it's fine." (Translation: ordinary, no complaints.)
+- "Don't call it reggie, it's mids at least." (Translation: a friendly argument.)
+
+Notice it's almost never said with a straight face. Reggie is a word for ribbing, not a review.
+
+## How reggie is different from other words we've covered
+
+Plenty of slang words for cannabis are just names for the plant. "Reefer," for example, is an old name for cannabis itself, which we covered in [what "reefer" means](/resources/what-does-reefer-mean). "Reggie" is different. It's not a name for weed. It's a judgment about it. That's the key thing to remember.
+
+## Quick answers on the reggie weed meaning
+
+- **Reggie weed meaning in one line?** Slang for ordinary, lower-grade flower.
+- **Where does "reggie" come from?** A clipping of "regular."
+- **Is reggie an official grade?** No. It's an opinion.
+- **What is reggie weed's opposite?** Wiktionary lists "dank," "gas" and "loud" as its opposites.
+
+## Talk it over at Keele and Dundas
+
+Now you've got the reggie weed meaning, the slang scale and a better way to judge flower than any single word. Want to talk it through in person? Gas Junction Cannabis is at 2813 Dundas St W, near Keele St and Dundas St W. Come by and we'll keep it straight with you. Adults 19+ only.
+
+Bring government-issued photo ID.
+`;
+
 export const RESOURCE_PAGES: ResourcePage[] = [
   {
     slug: "",
@@ -1139,6 +1238,18 @@ export const RESOURCE_PAGES: ResourcePage[] = [
     sections: [],
     markdown: TREES_MARKDOWN,
     dateModified: "2026-12-14",
+  },
+  {
+    slug: "what-does-reggie-mean-weed",
+    title: REGGIE_TITLE,
+    seoTitle: REGGIE_TITLE,
+    description: REGGIE_DESCRIPTION,
+    eyebrow: "",
+    intro: REGGIE_DESCRIPTION,
+    cards: [],
+    sections: [],
+    markdown: REGGIE_MARKDOWN,
+    dateModified: "2026-12-21",
   },
 ];
 
