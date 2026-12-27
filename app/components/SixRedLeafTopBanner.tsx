@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { hidesMobileBottomBar } from "../lib/mobileBottomBarPath";
+import { useSixRedLeafBannerConfig } from "./useSixRedLeafBannerConfig";
 import styles from "./SixRedLeafTopBanner.module.css";
 
 const NAV_CLEARANCE_MIN = 80;
@@ -30,21 +31,22 @@ export default function SixRedLeafTopBanner() {
   const pathname = usePathname();
   const hidden = hidesMobileBottomBar(pathname);
   const slotRef = useRef<HTMLDivElement>(null);
+  const srl = useSixRedLeafBannerConfig();
 
   useLayoutEffect(() => {
-    if (hidden) return;
+    if (hidden || !srl.visible) return;
     const slot = slotRef.current;
     if (!slot) return;
     trimLeftoverNavClearance(slot);
-  }, [hidden, pathname]);
+  }, [hidden, pathname, srl.visible]);
 
-  if (hidden) return null;
+  if (hidden || !srl.visible) return null;
 
   return (
     <div ref={slotRef} className={styles.slot} data-sixredleaf-top-banner="">
       <a
         className={styles.banner}
-        href="https://sixredleaf.com/delivery"
+        href={srl.href}
         target="_blank"
         rel="sponsored noopener noreferrer"
         aria-label="SixRedLeaf Smoke Shop - Native Smoke Delivery (Sponsored)"
@@ -52,14 +54,14 @@ export default function SixRedLeafTopBanner() {
         <picture className={styles.picture}>
           <source
             media="(min-width: 768px)"
-            srcSet="/images/sixredleaf-delivery-desktop.webp"
+            srcSet={srl.desktopImage ?? "/images/sixredleaf-delivery-desktop.webp"}
             width={1440}
             height={480}
           />
           {/* Native img keeps explicit dimensions and eager loading without Next Image layout wrappers. */}
           <img
             className={styles.image}
-            src="/images/sixredleaf-delivery-mobile.webp"
+            src={srl.mobileImage ?? "/images/sixredleaf-delivery-mobile.webp"}
             alt="Native cigarette carton delivery Toronto - Six Red Leaf (Sponsored)"
             width={800}
             height={800}
