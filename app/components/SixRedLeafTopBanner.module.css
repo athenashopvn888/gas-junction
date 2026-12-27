@@ -1,0 +1,55 @@
+.slot {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 0 16px;
+}
+
+.banner {
+  display: block;
+  box-sizing: border-box;
+  width: min(1152px, calc(100% - 2rem));
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #1a0606;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.banner:focus-visible {
+  outline: 3px solid #f5d76e;
+  outline-offset: 3px;
+}
+
+.picture,
+.image {
+  display: block;
+  width: 100%;
+}
+
+.image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+  background: #1a0606;
+  border-radius: 16px;
+}
+
+@media (min-width: 768px) {
+  .slot {
+    padding: 16px 0 20px;
+  }
+
+  .banner {
+    width: min(1152px, calc(100% - 3rem));
+    border-radius: 18px;
+  }
+
+  .image {
+    aspect-ratio: 3 / 1;
+    border-radius: 18px;
+  }
+}

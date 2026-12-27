@@ -135,6 +135,10 @@ body {
   padding-top: var(--delivery-announcement-height);
 }
 
+html:has(meta[name="store-tv-board"]) [data-sixredleaf-top-banner] {
+  display: none;
+}
+
 @media (max-width: 768px) {
   :root {
     --mobile-action-bar-height: calc(68px + env(safe-area-inset-bottom, 0px));

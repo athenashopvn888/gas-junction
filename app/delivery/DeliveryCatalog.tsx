@@ -7,6 +7,7 @@ import menu from "./delivery-menu.json";
 import ProductDetailsDrawer from "./ProductDetailsDrawer";
 import { resolveDeliveryCatalog, type DeliveryCatalogProduct } from "../lib/deliveryCatalog";
 import { deliveryTierRanges, tierRangeText } from "../lib/tierPriceRanges";
+import SixRedLeafTopBanner from "../components/SixRedLeafTopBanner";
 
 type Option = { key: string; label: string; price: number };
 type Offer = { kind: "prime_time" | "multi_ounce"; title?: string; quantity?: number; price?: number; weight?: string; bonus?: string; perUnitPrice?: number; totalPrice?: number; label: string };
@@ -155,6 +156,8 @@ export default function Catalog({ initialProducts }: { initialProducts?: Deliver
           {tierFilters.map((item) => <button className={activeTier === item ? "active" : ""} key={item} onClick={() => setActiveTier(item)} type="button">{item === "ALL" ? "ALL" : item.toUpperCase()}</button>)}
         </div>
       </header>
+
+      <SixRedLeafTopBanner />
 
       <section className="qlc-terms-ribbon" aria-labelledby="delivery-terms"><div><p>{store.shortName} DELIVERY DETAILS</p><h2 id="delivery-terms"><span>$60 PRODUCT MINIMUM</span><span>$10 DELIVERY FEE</span><span>DELIVERY HOURS 10:00 a.m.–10:00 p.m.</span></h2></div><a href="#how-to-order">Read the ordering steps</a></section>
 
