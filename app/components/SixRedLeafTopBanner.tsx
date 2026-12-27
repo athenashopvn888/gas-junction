@@ -5,96 +5,70 @@ import { usePathname } from "next/navigation";
 import { hidesMobileBottomBar } from "../lib/mobileBottomBarPath";
 import styles from "./SixRedLeafTopBanner.module.css";
 
-const OFFSET_VAR = "--sixredleaf-banner-offset";
+const NAV_CLEARANCE_MIN = 80;
 
-function isTvBoardPath(pathname: string | null | undefined): boolean {
-  return hidesMobileBottomBar(pathname);
+function trimLeftoverNavClearance(slot: HTMLElement) {
+  let next = slot.nextElementSibling as HTMLElement | null;
+  while (next && (next.tagName === "SCRIPT" || next.tagName === "STYLE")) {
+    next = next.nextElementSibling as HTMLElement | null;
+  }
+  if (!next) return;
+
+  const style = window.getComputedStyle(next);
+  const marginTop = Number.parseFloat(style.marginTop) || 0;
+  const paddingTop = Number.parseFloat(style.paddingTop) || 0;
+  if (marginTop >= NAV_CLEARANCE_MIN) next.style.marginTop = "16px";
+  if (paddingTop >= NAV_CLEARANCE_MIN) next.style.paddingTop = "24px";
 }
 
 /**
- * Sponsored SixRedLeaf delivery creative at the top of public pages.
+ * Sponsored SixRedLeaf delivery creative. Rendered below the store header
+ * and menu navigator as the first in-content banner on public pages.
  * In-store TV boards (/tv, /tv2, and nested routes) render nothing.
  */
 export default function SixRedLeafTopBanner() {
   const pathname = usePathname();
-  const hidden = isTvBoardPath(pathname);
-  const bannerRef = useRef<HTMLAnchorElement>(null);
+  const hidden = hidesMobileBottomBar(pathname);
+  const slotRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const root = document.documentElement;
-
-    const clearOffset = () => {
-      root.style.setProperty(OFFSET_VAR, "0px");
-    };
-
-    if (hidden) {
-      clearOffset();
-      return clearOffset;
-    }
-
-    const banner = bannerRef.current;
-    if (!banner) {
-      clearOffset();
-      return;
-    }
-
-    let frame = 0;
-    const syncOffset = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        const bottom = Math.max(0, Math.round(banner.getBoundingClientRect().bottom));
-        root.style.setProperty(OFFSET_VAR, `${bottom}px`);
-      });
-    };
-
-    syncOffset();
-    const resizeObserver = new ResizeObserver(syncOffset);
-    resizeObserver.observe(banner);
-    window.addEventListener("scroll", syncOffset, { passive: true });
-    window.addEventListener("resize", syncOffset);
-    window.addEventListener("load", syncOffset);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      window.removeEventListener("scroll", syncOffset);
-      window.removeEventListener("resize", syncOffset);
-      window.removeEventListener("load", syncOffset);
-      root.style.removeProperty(OFFSET_VAR);
-    };
+    if (hidden) return;
+    const slot = slotRef.current;
+    if (!slot) return;
+    trimLeftoverNavClearance(slot);
   }, [hidden, pathname]);
 
   if (hidden) return null;
 
   return (
-    <a
-      ref={bannerRef}
-      className={styles.banner}
-      href="https://sixredleaf.com/delivery"
-      target="_blank"
-      rel="sponsored noopener noreferrer"
-      aria-label="SixRedLeaf Smoke Shop - Native Smoke Delivery (Sponsored)"
-      data-sixredleaf-top-banner=""
-    >
-      <picture className={styles.picture}>
-        <source
-          media="(min-width: 768px)"
-          srcSet="/images/sixredleaf-delivery-desktop.webp"
-          width={1440}
-          height={480}
-        />
-        {/* Native img keeps explicit dimensions and eager loading without Next Image layout wrappers. */}
-        <img
-          className={styles.image}
-          src="/images/sixredleaf-delivery-mobile.webp"
-          alt="Native cigarette carton delivery Toronto - Six Red Leaf (Sponsored)"
-          width={800}
-          height={800}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-        />
-      </picture>
-    </a>
+    <div ref={slotRef} className={styles.slot} data-sixredleaf-top-banner="">
+      <a
+        className={styles.banner}
+        href="https://sixredleaf.com/delivery"
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+        aria-label="SixRedLeaf Smoke Shop - Native Smoke Delivery (Sponsored)"
+      >
+        <picture className={styles.picture}>
+          <source
+            media="(min-width: 768px)"
+            srcSet="/images/sixredleaf-delivery-desktop.webp"
+            width={1440}
+            height={480}
+          />
+          {/* Native img keeps explicit dimensions and eager loading without Next Image layout wrappers. */}
+          <img
+            className={styles.image}
+            src="/images/sixredleaf-delivery-mobile.webp"
+            alt="Native cigarette carton delivery Toronto - Six Red Leaf (Sponsored)"
+            width={800}
+            height={800}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+      </a>
+    </div>
   );
 }

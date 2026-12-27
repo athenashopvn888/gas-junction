@@ -4,32 +4,38 @@ import test from "node:test";
 import { hidesMobileBottomBar } from "../app/lib/mobileBottomBarPath.ts";
 
 const layout = fs.readFileSync("app/layout.tsx", "utf8");
+const navbar = fs.readFileSync("app/components/Navbar.tsx", "utf8");
+const delivery = fs.readFileSync("app/delivery/DeliveryCatalog.tsx", "utf8");
 const banner = fs.readFileSync("app/components/SixRedLeafTopBanner.tsx", "utf8");
 const css = fs.readFileSync("app/components/SixRedLeafTopBanner.module.css", "utf8");
 const globals = fs.readFileSync("app/globals.css", "utf8");
 
-test("SixRedLeaf banners sit above the existing announcement bar", () => {
-  const bannerAt = layout.indexOf("<SixRedLeafTopBanner />");
-  const announcementAt = layout.indexOf('className="deliveryAnnouncement"');
-  assert.ok(bannerAt > -1 && announcementAt > bannerAt);
-  assert.match(layout, /import SixRedLeafTopBanner from "\.\/components\/SixRedLeafTopBanner"/);
+test("SixRedLeaf banner sits below the store navigator, not above the announcement bar", () => {
+  assert.doesNotMatch(layout, /SixRedLeafTopBanner/);
   assert.match(layout, /className="deliveryAnnouncement"/);
   assert.match(layout, /NEW DELIVERY MENU IS HERE/);
+  const navClose = navbar.indexOf("</nav>");
+  const bannerAt = navbar.indexOf("<SixRedLeafTopBanner />");
+  assert.ok(navClose > -1 && bannerAt > navClose);
+  const headerClose = delivery.indexOf("</header>");
+  const deliveryBannerAt = delivery.indexOf("<SixRedLeafTopBanner />");
+  assert.ok(headerClose > -1 && deliveryBannerAt > headerClose);
+  assert.match(globals, /body\s*>\s*\.deliveryAnnouncement\s*~\s*\*\s*nav\s*\{[^}]*top:\s*var\(--delivery-announcement-height\)\s*!important;/s);
+  assert.doesNotMatch(globals, /sixredleaf-banner-offset/);
 });
 
 test("TV boards omit the sponsored banner", () => {
   assert.match(banner, /usePathname\(\)/);
-  assert.match(banner, /if \(hidden\) return null/);
+  assert.match(banner, /hidesMobileBottomBar\(pathname\)/);
   for (const path of ["/tv", "/tv/", "/tv/extra", "/tv2", "/tv2/", "/tv2/extra"]) {
     assert.equal(hidesMobileBottomBar(path), true, path);
   }
   for (const path of ["/", "/delivery", "/fltv", "/fltv2", "/television", "/tv20"]) {
     assert.equal(hidesMobileBottomBar(path), false, path);
   }
-  assert.match(globals, /html:has\(meta\[name="store-tv-board"\]\)/);
 });
 
-test("banner markup keeps sponsored link, alt text, and reserved image size", () => {
+test("banner markup keeps sponsored link, alt text, contained width, and reserved image size", () => {
   assert.match(banner, /href="https:\/\/sixredleaf.com\/delivery"/);
   assert.match(banner, /rel="sponsored noopener noreferrer"/);
   assert.match(banner, /aria-label="SixRedLeaf Smoke Shop - Native Smoke Delivery \(Sponsored\)"/);
@@ -41,7 +47,9 @@ test("banner markup keeps sponsored link, alt text, and reserved image size", ()
   assert.match(banner, /width=\{800\}/);
   assert.match(banner, /height=\{800\}/);
   assert.match(css, /background:\s*#1a0606/);
-  assert.match(css, /max-width:\s*1440px/);
+  assert.match(css, /min\(1152px/);
+  assert.match(css, /border-radius:\s*16px/);
+  assert.doesNotMatch(css, /padding-top:\s*1[0-9]{2}px/);
   assert.equal(fs.existsSync("public/images/sixredleaf-delivery-desktop.webp"), true);
   assert.equal(fs.existsSync("public/images/sixredleaf-delivery-mobile.webp"), true);
 });

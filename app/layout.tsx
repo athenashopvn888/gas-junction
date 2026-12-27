@@ -5,7 +5,6 @@ import { getFleetContent } from "./lib/fleetContent";
 import FullNameNap from "./components/FullNameNap";
 import MobileBottomBar from "./components/MobileBottomBar";
 import PinnedNavClearance from "./components/PinnedNavClearance";
-import SixRedLeafTopBanner from "./components/SixRedLeafTopBanner";
 import { getCigaretteSnapshot, toPublicCigaretteState } from "./lib/cigaretteFeed";
 import { SHOW_CIGARETTES } from "./lib/siteConfig";
 import type { Metadata } from "next";
@@ -234,7 +233,6 @@ export default async function RootLayout({
         />
       </head>
       <body>
-        <SixRedLeafTopBanner />
         <RefreshStoreMenu />
         <Link className="deliveryAnnouncement" href="/delivery">
           NEW DELIVERY MENU IS HERE — CLICK TO EXPLORE

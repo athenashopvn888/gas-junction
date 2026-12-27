@@ -54,7 +54,7 @@ test("promo banners follow the top menu and do not offset the fixed navigation",
   const navAt = page.indexOf("<Navbar />");
   const bannersAt = page.indexOf("<FleetAnnouncementBanner />");
   assert.ok(navAt > -1 && bannersAt > navAt, "promo banners must follow the navbar");
-  assert.match(globals, /body\s*>\s*\.deliveryAnnouncement\s*~\s*\*\s*nav\s*\{[^}]*top:\s*calc\(var\(--delivery-announcement-height\)\s*\+\s*var\(--sixredleaf-banner-offset,\s*0px\)\)\s*!important;/s);
+  assert.match(globals, /body\s*>\s*\.deliveryAnnouncement\s*~\s*\*\s*nav\s*\{[^}]*top:\s*var\(--delivery-announcement-height\)\s*!important;/s);
   assert.doesNotMatch(globals, /#main-nav\s*\{[^}]*fleet-homepage-announcement-height/s);
   assert.match(globals, /\[data-fleet-homepage-announcement\]\s*\{[^}]*margin-top:\s*var\(--homepage-nav-clearance\)/s);
 });
