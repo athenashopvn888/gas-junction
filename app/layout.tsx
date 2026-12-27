@@ -1,3 +1,4 @@
+import RefreshStoreMenu from "./components/RefreshStoreMenu";
 import CigaretteStateProvider from "./components/CigaretteStateProvider";
 import FleetContentProvider from "./components/FleetContentProvider";
 import { getFleetContent } from "./lib/fleetContent";
@@ -232,6 +233,7 @@ export default async function RootLayout({
         />
       </head>
       <body>
+        <RefreshStoreMenu />
         <Link className="deliveryAnnouncement" href="/delivery">
           NEW DELIVERY MENU IS HERE — CLICK TO EXPLORE
         </Link>

@@ -67,7 +67,7 @@ export async function fetchLiveProducts(): Promise<{
   stockDate: string | null;
 }> {
   if (!APPS_SCRIPT_URL) {
-    return { flowers: allFlowers, items: allItems, isLive: false, stockDate: null };
+    return { flowers: [], items: [], isLive: false, stockDate: null };
   }
 
   try {
@@ -84,7 +84,7 @@ export async function fetchLiveProducts(): Promise<{
     };
   } catch (err) {
     console.warn("[products] Live fetch failed, using static data:", err);
-    return { flowers: allFlowers, items: allItems, isLive: false, stockDate: null };
+    return { flowers: [], items: [], isLive: false, stockDate: null };
   }
 }
 
