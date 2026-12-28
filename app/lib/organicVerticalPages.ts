@@ -143,6 +143,26 @@ export const NATIVE_CIGARETTES_JUNCTION: OrganicVerticalPageData = {
       q: "Is this a Toronto city cigarette page?",
       a: "No. This URL is for The Junction / Keele & Dundas / Dundas West. City-head cigarette URLs on this site are supporting paths, not the neighbourhood owner.",
     },
+    {
+      q: "Where is Gas Junction Cannabis for Native cigarette packs near Keele & Dundas?",
+      a: "Gas Junction Cannabis is at 2813 Dundas St W, Toronto, ON, in The Junction near Keele & Dundas. This page is the neighbourhood owner for that walk-in. Call +1 (437) 291-0948.",
+    },
+    {
+      q: "Is the Keele & Dundas cigarette counter open 24 hours?",
+      a: "Yes. The walk-in at 2813 Dundas St W is open 24 hours daily. Adults 19+ need valid photo ID at every hour.",
+    },
+    {
+      q: "How do I check live pack and carton prices in The Junction?",
+      a: "Pack and carton prices come from the live Gas Junction store menu. Use the product cards on this page or open the cigarette category for the current listed price.",
+    },
+    {
+      q: "Can I walk in or use delivery for cigarette packs and cartons from The Junction?",
+      a: "Adults 19+ can walk in at 2813 Dundas St W, 24 hours daily. Delivery is available from this Junction shop; confirm current order details on the delivery menu before you check out.",
+    },
+    {
+      q: "Does the Junction cigarette shelf list grabba or smoke accessories?",
+      a: "Grabba and other smoke accessories appear on this page when the live cigarette category lists them. Confirm the current mix on the product cards or at /items/cigarettes. Adults 19+.",
+    },
   ],
   faqHeading: "Junction cigarette questions",
   warning: "Adults 19+. Tobacco and nicotine products are addictive.",

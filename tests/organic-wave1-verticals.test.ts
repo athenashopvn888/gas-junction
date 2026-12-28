@@ -92,7 +92,7 @@ test("24h LP is first-class open-now / 24h-near-me and meshes the Big Three", ()
   assert.equal((verticals.match(/Open now — 24-hour dispensary/g) || []).length, 4);
   assert.match(sitemap, /24-hour-junction-dispensary[\s\S]*priority: 0\.8/);
   assert.match(sitemap, /cannabis-delivery-junction[\s\S]*priority: 0\.8/);
-  assert.match(sitemap, /native-cigarettes-junction[\s\S]*priority: 0\.8/);
+  assert.match(sitemap, /native-cigarettes-junction[\s\S]*priority: 0\.9/);
   assert.match(sitemap, /nicotine-vape-junction[\s\S]*priority: 0\.8/);
   assert.match(sitemap, /weed-dispensary-junction[\s\S]*priority: 0\.8/);
 });
