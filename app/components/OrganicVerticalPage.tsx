@@ -8,7 +8,9 @@ import CigaretteUnavailable from "./CigaretteUnavailable";
 import { isCigaretteHref, isCigarettePublicPath, scrubCigaretteCopy } from "../lib/cigaretteVisibility";
 import { getCigaretteSnapshot } from "../lib/cigaretteFeed";
 import type { OrganicVerticalPageData } from "../lib/organicVerticalPages";
+import type { ReactNode } from "react";
 import styles from "../visit/visit.module.css";
+import crumbStyles from "./NativeCigaretteLiveShelf.module.css";
 import VapeActionPanel from "./VapeActionPanel";
 
 function presentedPage(page: OrganicVerticalPageData, showCigarettes: boolean): OrganicVerticalPageData {
@@ -30,7 +32,13 @@ function presentedPage(page: OrganicVerticalPageData, showCigarettes: boolean): 
   } as unknown as OrganicVerticalPageData;
 }
 
-export default async function OrganicVerticalPage({ page }: { page: OrganicVerticalPageData }) {
+export default async function OrganicVerticalPage({
+  page,
+  extra,
+}: {
+  page: OrganicVerticalPageData;
+  extra?: ReactNode;
+}) {
   const showCigarettes = (await getCigaretteSnapshot()).web.show;
   const view = presentedPage(page, showCigarettes);
   const faqJsonLd = {
@@ -42,6 +50,23 @@ export default async function OrganicVerticalPage({ page }: { page: OrganicVerti
       acceptedAnswer: { "@type": "Answer", text: faq.a },
     })),
   };
+  const isNativeCigarettesPage = view.path === "/native-cigarettes-junction";
+  const showNativeCigaretteExtras = isNativeCigarettesPage && showCigarettes;
+  const breadcrumbJsonLd = isNativeCigarettesPage
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: STORE.origin },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Native Cigarettes in The Junction",
+            item: `${STORE.origin}/native-cigarettes-junction`,
+          },
+        ],
+      }
+    : null;
 
   return (
     <main className={styles.main}>
@@ -49,12 +74,25 @@ export default async function OrganicVerticalPage({ page }: { page: OrganicVerti
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
       />
+      {breadcrumbJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
+        />
+      ) : null}
       <Navbar />
       {isCigarettePublicPath(view.path) && !showCigarettes ? <CigaretteUnavailable /> : null}
       {view.path.includes("native-cigarettes") && showCigarettes ? <CigaretteSeasonalNotice sticky /> : null}
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
+          {showNativeCigaretteExtras ? (
+            <nav aria-label="Breadcrumb" className={`${styles.kicker} ${crumbStyles.breadcrumb}`}>
+              <Link href="/">Home</Link>
+              {" / "}
+              <span>Native Cigarettes in The Junction</span>
+            </nav>
+          ) : null}
           <p className={styles.kicker}>{view.kicker}</p>
           <h1>{view.h1}</h1>
           <p className={styles.lede}>{view.lede}</p>
@@ -133,6 +171,12 @@ export default async function OrganicVerticalPage({ page }: { page: OrganicVerti
           <LocalSeoMesh currentPath={view.path} />
         </div>
       </section>
+
+      {showNativeCigaretteExtras && extra ? (
+        <section className={styles.section}>
+          <div className={styles.container}>{extra}</div>
+        </section>
+      ) : null}
 
       <section className={styles.section}>
         <div className={styles.container}>
