@@ -2,11 +2,18 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { hidesMobileBottomBar } from "../app/lib/mobileBottomBarPath.ts";
+import {
+  SRL_DEFAULT_HREF,
+  SRL_HIDDEN_CONFIG,
+  SRL_STORE_IDS,
+  resolveSixRedLeafBannerConfig,
+} from "../app/lib/sixRedLeafBannerConfig.ts";
 
 const layout = fs.readFileSync("app/layout.tsx", "utf8");
 const navbar = fs.readFileSync("app/components/Navbar.tsx", "utf8");
 const delivery = fs.readFileSync("app/delivery/DeliveryCatalog.tsx", "utf8");
 const banner = fs.readFileSync("app/components/SixRedLeafTopBanner.tsx", "utf8");
+const hook = fs.readFileSync("app/components/useSixRedLeafBannerConfig.ts", "utf8");
 const css = fs.readFileSync("app/components/SixRedLeafTopBanner.module.css", "utf8");
 const globals = fs.readFileSync("app/globals.css", "utf8");
 
@@ -35,8 +42,18 @@ test("TV boards omit the sponsored banner", () => {
   }
 });
 
+test("banner stays hidden until config explicitly enables it", () => {
+  assert.equal(SRL_HIDDEN_CONFIG.visible, false);
+  assert.match(hook, /useState<SixRedLeafBannerConfig>\(SRL_HIDDEN_CONFIG\)/);
+  assert.match(hook, /setConfig\(SRL_HIDDEN_CONFIG\)/);
+  assert.match(banner, /if \(hidden \|\| !srl\.visible\) return null;/);
+  assert.doesNotMatch(hook, /visible:\s*true/);
+  assert.doesNotMatch(hook, /enabled !== false/);
+});
+
 test("banner markup keeps sponsored link, alt text, contained width, and reserved image size", () => {
-  assert.match(banner, /href="https:\/\/sixredleaf.com\/delivery"/);
+  assert.match(banner, /href=\{srl\.href\}/);
+  assert.equal(SRL_DEFAULT_HREF, "https://sixredleaf.com/delivery");
   assert.match(banner, /rel="sponsored noopener noreferrer"/);
   assert.match(banner, /aria-label="SixRedLeaf Smoke Shop - Native Smoke Delivery \(Sponsored\)"/);
   assert.match(banner, /alt="Native cigarette carton delivery Toronto - Six Red Leaf \(Sponsored\)"/);
@@ -52,4 +69,42 @@ test("banner markup keeps sponsored link, alt text, contained width, and reserve
   assert.doesNotMatch(css, /padding-top:\s*1[0-9]{2}px/);
   assert.equal(fs.existsSync("public/images/sixredleaf-delivery-desktop.webp"), true);
   assert.equal(fs.existsSync("public/images/sixredleaf-delivery-mobile.webp"), true);
+});
+
+test("config resolver fails closed and keeps store, href, and image overrides", () => {
+  assert.deepEqual(SRL_STORE_IDS, ["GJC", "gas-junction"]);
+  assert.equal(resolveSixRedLeafBannerConfig(null).visible, false);
+  assert.equal(resolveSixRedLeafBannerConfig([]).visible, false);
+  assert.equal(resolveSixRedLeafBannerConfig([{ enabled: false }]).visible, false);
+  assert.equal(resolveSixRedLeafBannerConfig([{ enabled: "true" }]).visible, false);
+  assert.equal(resolveSixRedLeafBannerConfig([{}]).visible, false);
+  assert.equal(resolveSixRedLeafBannerConfig([{ enabled: true, disabled_stores: "GJC" }]).visible, false);
+  assert.equal(
+    resolveSixRedLeafBannerConfig([{ enabled: true, disabled_stores: ["gjc"] }]).visible,
+    false,
+  );
+  assert.equal(
+    resolveSixRedLeafBannerConfig([{ enabled: true, disabled_stores: ["gas-junction"] }]).visible,
+    false,
+  );
+
+  const shown = resolveSixRedLeafBannerConfig([
+    {
+      enabled: true,
+      disabled_stores: ["other-store"],
+      href: " https://sixredleaf.com/custom ",
+      desktop_image: " https://cdn.example/desktop.webp ",
+      mobile_image: "https://cdn.example/mobile.webp",
+    },
+  ]);
+  assert.equal(shown.visible, true);
+  assert.equal(shown.href, "https://sixredleaf.com/custom");
+  assert.equal(shown.desktopImage, "https://cdn.example/desktop.webp");
+  assert.equal(shown.mobileImage, "https://cdn.example/mobile.webp");
+
+  const fallback = resolveSixRedLeafBannerConfig([{ enabled: true, disabled_stores: [] }]);
+  assert.equal(fallback.visible, true);
+  assert.equal(fallback.href, SRL_DEFAULT_HREF);
+  assert.equal(fallback.desktopImage, null);
+  assert.equal(fallback.mobileImage, null);
 });
